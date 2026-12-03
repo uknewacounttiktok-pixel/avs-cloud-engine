@@ -686,7 +686,7 @@ while True:
                 print(f'[AVS-CLOUD] Google Drive upload complete for {vid}: ok={bool(up_info)}', flush=True)
                 if not up_info:
                     all_finished = False
-        elif _worker_th.is_alive():
+        elif _worker_th.is_alive() or (_HANDOFF_EVENT.is_set() and (len(steps_s) != 8 or any(c != 'D' for c in steps_s))):
             all_finished = False
 
         has_up = bool(done_marker and os.path.isfile(done_marker))
