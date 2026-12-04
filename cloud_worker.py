@@ -233,8 +233,11 @@ def main():
         print("[AVS-CLOUD] Extracting state.zip from checked-out GitHub repository...", flush=True)
         shutil.copy(local_repo_st, st_zip)
 
-    with zipfile.ZipFile(st_zip, "r") as szf:
-        szf.extractall(app_data)
+    if os.path.isfile(st_zip) and os.path.getsize(st_zip) > 100:
+        with zipfile.ZipFile(st_zip, "r") as szf:
+            szf.extractall(app_data)
+    elif not job.get("checkpoint_file_id"):
+        raise FileNotFoundError(f"Missing state.zip: {st_zip}")
 
     ckpt_dir = os.path.join(work, "checkpoint_restore")
     if job.get("checkpoint_file_id"):
